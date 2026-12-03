@@ -20,8 +20,20 @@ Zyris offers these tools to agents under the `mcp_browser` capability:
 | `tab_navigate` | Loads an address in an existing tab (the active tab by default). |
 | `page_text` | Returns the visible text of a tab's page. |
 | `screenshot` | Returns a PNG of what a tab shows on screen, bringing it to the front first. |
+| `cdp_targets` | Lists the debug targets a tab can be driven through: tab id, title, address, whether it is attached. |
+| `cdp_attach` | Attaches to a tab so DevTools Protocol commands can be sent to it. |
+| `cdp_detach` | Detaches from a tab. |
+| `cdp_send` | Sends one [DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) command to a tab and returns its result, attaching first if the tab is not attached. |
+| `cdp_events` | Returns the protocol events that arrived since the last call (oldest first), draining them unless `clear: false`. |
 
 Every call is listed in Zyris's Tools screen, and pausing tools there stops these too.
+
+The `cdp_*` five speak the DevTools Protocol directly, as an escape hatch for what the high-level
+tools cannot express: a trusted input event, the network log, evaluation in a page's own world.
+**They are Chromium only.** They need `chrome.debugger`, and Firefox's extension API has no
+equivalent; there they answer an error that says so. This is also why the extension asks for the
+**debugger** permission, and why a tab being driven this way shows Chrome's own notice that the
+browser is being debugged.
 
 ## Setup
 
