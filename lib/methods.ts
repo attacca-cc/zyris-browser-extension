@@ -1,4 +1,5 @@
 import { browser } from "wxt/browser";
+import { cdpMethods } from "./cdp";
 
 /** A request from Zyris, relayed by the native host. */
 export type Request = { id: number; method: string; params?: Record<string, unknown> };
@@ -20,6 +21,7 @@ function url(params: Params): string {
 }
 
 const methods: Record<string, (params: Params) => Promise<unknown>> = {
+  ...cdpMethods,
   async tabs_list() {
     const tabs = await browser.tabs.query({});
     return tabs.map(({ id, windowId, title, url, active }) => ({ id, windowId, title, url, active }));

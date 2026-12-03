@@ -5,7 +5,12 @@ export default defineConfig({
   manifest: ({ browser }) => ({
     name: "Zyris",
     description: "Lets Attacca drive this browser through the Zyris app on this computer.",
-    permissions: ["nativeMessaging", "tabs", "scripting"],
+    // `debugger` is Chromium's API and nobody else's: Firefox would read a permission it does
+    // not know and warn about it, and the cdp_* methods answer an error there anyway.
+    permissions:
+      browser === "firefox"
+        ? ["nativeMessaging", "tabs", "scripting"]
+        : ["nativeMessaging", "tabs", "scripting", "debugger"],
     host_permissions: ["<all_urls>"],
     // Pins the Chrome extension ID to dombmgnljfikkmhnjohcajlmokngogpk for unpacked builds, which
     // is the ID Zyris writes into the native host manifest's `allowed_origins`.
